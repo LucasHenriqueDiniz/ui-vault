@@ -495,6 +495,7 @@
   cursor: crosshair;
   background: linear-gradient(to bottom, transparent, #000);
   overflow: hidden;
+  touch-action: none;
 }
 
 .color-picker-sv::before {
@@ -554,6 +555,7 @@
   cursor: pointer;
   margin: 0;
   z-index: 3;
+  touch-action: none;
 }
 
 .color-picker-swatches {
@@ -580,4 +582,126 @@
 .color-picker-swatch.active {
   border-color: var(--ui-text);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   GradientPicker
+   ======================================== */
+.gradient-picker-wrap {
+  position: relative;
+}
+
+.gradient-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+.gradient-picker-mini {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border-strong);
+  flex-shrink: 0;
+}
+
+.gradient-picker-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.gradient-picker-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 120;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface-2);
+  box-shadow: var(--ui-shadow);
+  padding: 0.6rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.gradient-preview {
+  width: 100%;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-border-strong);
+}
+
+.gradient-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gradient-controls label,
+.gradient-angle {
+  display: grid;
+  gap: 6px;
+}
+
+.gradient-controls span,
+.gradient-angle span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.gradient-color-field {
+  position: relative;
+}
+
+.gradient-color-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 0.8rem;
+}
+
+.gradient-color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border-strong);
+  flex-shrink: 0;
+}
+
+.gradient-color-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gradient-angle input[type='range'] {
+  width: 100%;
+}
+
+.gradient-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.gradient-preset {
+  border: 1px solid var(--ui-border-strong);
+  border-radius: 6px;
+  height: 22px;
+  cursor: pointer;
 }

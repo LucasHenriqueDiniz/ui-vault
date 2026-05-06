@@ -4,7 +4,7 @@ export function IntroductionPage() {
       <div className="intro-hero">
         <h1>What did we do so far?</h1>
         <p className="intro-subtitle">
-          Lucas UI Vault is a curated collection of production-ready components built for rapid prototyping and product development.
+          Lucas UI Database is a curated collection of production-ready components built for rapid prototyping and product development.
         </p>
       </div>
 

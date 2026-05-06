@@ -11,10 +11,10 @@ export function HomePage({ onNavigateToIndex }: HomePageProps) {
       <section className="home-hero">
         <div className="home-hero-content">
           <h1 className="home-hero-title">
-            Beautiful Component Collection
+            My Component Archive
           </h1>
           <p className="home-hero-subtitle">
-            Production-ready React components with interactive previews, code snippets, and live customization.
+            Components I built across real projects and random experiments. I decided to gather everything in one place to reuse, improve, and share more easily.
           </p>
           <button
             type="button"
@@ -34,32 +34,32 @@ export function HomePage({ onNavigateToIndex }: HomePageProps) {
             <div className="home-feature-icon">
               <Code2 size={24} />
             </div>
-            <h3>Copy-Paste Ready</h3>
-            <p>Get complete code snippets, dependencies, and type definitions for each component.</p>
+            <h3>Ready to Reuse</h3>
+            <p>Each component includes code, dependencies, and types so you can copy and adapt quickly.</p>
           </div>
 
           <div className="home-feature-card">
             <div className="home-feature-icon">
               <Zap size={24} />
             </div>
-            <h3>Live Customization</h3>
-            <p>Customize colors, animations, and behavior in real-time with interactive controls.</p>
+            <h3>Interactive Preview</h3>
+            <p>Test style and behavior variations in real time before bringing them into your project.</p>
           </div>
 
           <div className="home-feature-card">
             <div className="home-feature-icon">
               <Share2 size={24} />
             </div>
-            <h3>Production Ready</h3>
-            <p>Fully typed, accessible, and optimized for performance. Use in production immediately.</p>
+            <h3>Living Archive</h3>
+            <p>This repository keeps growing with new building blocks I create day to day and want to keep close.</p>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="home-cta-section">
-        <h2>Ready to get started?</h2>
-        <p>Browse our collection of components and integrate them into your project.</p>
+        <h2>Ready to use the archive?</h2>
+        <p>Browse the components, see how they were built, and use what fits your workflow.</p>
         <button
           type="button"
           className="home-cta-button home-cta-button-large"

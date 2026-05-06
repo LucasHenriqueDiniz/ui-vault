@@ -1,4 +1,4 @@
-import { Check, Code2, Copy, Flame, Globe, Lightbulb, Palette, Rocket, Sparkles, Star, Target, Terminal, TextSelect, Trophy, Wand2, Zap } from 'lucide-react';
+import { Check, Code2, Copy, Flame, Globe, Lightbulb, Palette, Pause, Play, Rocket, SkipBack, SkipForward, Sparkles, Square, Star, Target, Terminal, TextSelect, Trophy, Wand2, Zap } from 'lucide-react';
 import { useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import JSZip from 'jszip';
@@ -20,17 +20,24 @@ import { Sidebar } from './components/docs/Sidebar';
 import { Toast } from './components/docs/Toast';
 import { TopNav } from './components/docs/TopNav';
 
-const AboutCharacterCard = lazy(() => import('./components/lab/AboutCharacterCard').then(m => ({ default: m.AboutCharacterCard })));
-const BrowserProjectMock = lazy(() => import('./components/lab/BrowserProjectMock').then(m => ({ default: m.BrowserProjectMock })));
-const ExperienceSolarJourney = lazy(() => import('./components/lab/ExperienceSolarJourney').then(m => ({ default: m.ExperienceSolarJourney })));
-const ExperienceTimelineTest = lazy(() => import('./components/lab/ExperienceTimelineTest').then(m => ({ default: m.ExperienceTimelineTest })));
-const BrowserCarousel = lazy(() => import('./components/lab/BrowserCarousel').then(m => ({ default: m.BrowserCarousel })));
-const GitHubStars = lazy(() => import('./components/lab/GitHubStars').then(m => ({ default: m.GitHubStars })));
-const TestimonialCarousel = lazy(() => import('./components/lab/TestimonialCarousel').then(m => ({ default: m.TestimonialCarousel })));
-const AnimatedHeading = lazy(() => import('./components/lab/AnimatedHeading').then(m => ({ default: m.AnimatedHeading })));
-const LanguageSwitcher = lazy(() => import('./components/lab/LanguageSwitcher').then(m => ({ default: m.LanguageSwitcher })));
-const RotatingText = lazy(() => import('./components/lab/RotatingText').then(m => ({ default: m.default })));
-const SkillsGraph = lazy(() => import('./components/lab/SkillsGraph').then(m => ({ default: m.SkillsGraph })));
+const AboutCharacterCard = lazy(() => import('./components/lab/about-character-card').then(m => ({ default: m.AboutCharacterCard })));
+const BrowserProjectMock = lazy(() => import('./components/lab/browser-project-mock').then(m => ({ default: m.BrowserProjectMock })));
+const ExperienceSolarJourney = lazy(() => import('./components/lab/experience-solar-journey').then(m => ({ default: m.ExperienceSolarJourney })));
+const ExperienceTimelineTest = lazy(() => import('./components/lab/experience-timeline').then(m => ({ default: m.ExperienceTimelineTest })));
+const BrowserCarousel = lazy(() => import('./components/lab/browser-carousel').then(m => ({ default: m.BrowserCarousel })));
+const GitHubStars = lazy(() => import('./components/lab/github-stars').then(m => ({ default: m.GitHubStars })));
+const TestimonialCarousel = lazy(() => import('./components/lab/testimonial-carousel').then(m => ({ default: m.TestimonialCarousel })));
+const AnimatedHeading = lazy(() => import('./components/lab/animated-heading').then(m => ({ default: m.AnimatedHeading })));
+const HoverPreviewSwitch = lazy(() => import('./components/lab/language-switcher').then(m => ({ default: m.HoverPreviewSwitch })));
+const ThreeDButton = lazy(() => import('./components/lab/three-d-button').then(m => ({ default: m.ThreeDButton })));
+const HamburgerMenuOverlay = lazy(() => import('./components/lab/HamburgerMenuOverlay').then(m => ({ default: m.HamburgerMenuOverlay })));
+const RotatingText = lazy(() => import('./components/lab/rotating-text').then(m => ({ default: m.RotatingText })));
+const SkillsGraph = lazy(() => import('./components/lab/skills-graph').then(m => ({ default: m.SkillsGraph })));
+const MeteorShowerBackground = lazy(() => import('./components/lab/MeteorShowerBackground').then(m => ({ default: m.MeteorShowerBackground })));
+const RainBackground = lazy(() => import('./components/lab/RainBackground').then(m => ({ default: m.RainBackground })));
+const RainbowBackground = lazy(() => import('./components/lab/RainbowBackground').then(m => ({ default: m.RainbowBackground })));
+const SnowBackground = lazy(() => import('./components/lab/SnowBackground').then(m => ({ default: m.SnowBackground })));
+const StarrySkyBackground = lazy(() => import('./components/lab/StarrySkyBackground').then(m => ({ default: m.StarrySkyBackground })));
 import { componentMeta } from './docs/config';
 import type { ComponentId } from './docs/config';
 import { componentById, componentBySlug } from './docs/registry';
@@ -40,15 +47,19 @@ import './components/lab/browser-styles.css';
 import './components/lab/timeline-styles.css';
 import './components/lab/journey-styles.css';
 import './components/lab/language-switcher.css';
+import './components/lab/three-d-button.css';
+import './components/lab/hamburger-menu-overlay.css';
 import './components/lab/skills-graph.css';
 import './components/lab/testimonial-carousel.css';
 import './components/lab/rotating-text.css';
 import './components/lab/browser-carousel.css';
 import './components/lab/github-stars.css';
 import './components/lab/animated-heading.css';
+import './components/lab/weather-backgrounds.css';
 import './components/form/form-controls.css';
 import { TextField, MultiTextField, SelectField, ToggleField, SliderField, IconSelectField } from './components/form/FormControls';
 import { ColorPicker } from './components/form/ColorPicker';
+import { GradientPicker } from './components/form/GradientPicker';
 
 
 
@@ -134,6 +145,7 @@ export default function App() {
       setCharFrameColorRaw('#d9e6f4');
       setCharWaveBackColorRaw('#7bb8d6');
       setCharWaveFrontColorRaw('#4f88bf');
+      setCharBackgroundColorRaw('');
 
       setBrowserBgColorRaw('#e8eff8');
       setBrowserBorderColorRaw('#b6c7dc');
@@ -151,6 +163,7 @@ export default function App() {
     setCharFrameColorRaw('#08101d');
     setCharWaveBackColorRaw('#0a1322');
     setCharWaveFrontColorRaw('#123047');
+    setCharBackgroundColorRaw('');
 
     setBrowserBgColorRaw('#1a1d2e');
     setBrowserBorderColorRaw('#2a2e45');
@@ -166,9 +179,31 @@ export default function App() {
 
   // Language Switcher state
   const [toggleCurrentSide, setToggleCurrentSide] = useState<'first' | 'second'>('first');
-  const [toggleOption1, setToggleOption1] = useState('Preview');
-  const [toggleOption2, setToggleOption2] = useState('Code');
   const [toggleStyleVariant, setToggleStyleVariant] = useState<'pill' | 'button' | 'minimal' | 'primary' | 'ghost'>('primary');
+  const [threeDButtonStyle, setThreeDButtonStyle] = useState<'solid2' | 'neon' | 'glass'>('solid2');
+  const [threeDButtonVariant] = useState<'normal' | 'primary' | 'danger' | 'success'>('normal');
+  const [threeDButtonFaceColor] = useState('#3b82f6');
+  const [threeDButtonDepthColor] = useState('#1d4ed8');
+  const [threeDButtonTextColor] = useState('#ffffff');
+  const [threeDButtonPlaying, setThreeDButtonPlaying] = useState(false);
+  const [menuGradientStart, setMenuGradientStart] = useState('#0e9aa7');
+  const [menuGradientEnd, setMenuGradientEnd] = useState('#164169');
+  const [menuGradientAngle, setMenuGradientAngle] = useState(135);
+  const [menuTextColor, setMenuTextColor] = useState('#ffffff');
+  const [menuButtonColor, setMenuButtonColor] = useState('#0f223a');
+  const [meteorStarCount, setMeteorStarCount] = useState(56);
+  const [meteorCount, setMeteorCount] = useState(12);
+  const [meteorSpeed, setMeteorSpeed] = useState(1);
+  const [rainDropCount, setRainDropCount] = useState(48);
+  const [rainSpeed, setRainSpeed] = useState(1);
+  const [rainbowSparkleCount, setRainbowSparkleCount] = useState(24);
+  const [rainbowCloudCount, setRainbowCloudCount] = useState(10);
+  const [rainbowSpeed, setRainbowSpeed] = useState(1);
+  const [snowFlakeCount, setSnowFlakeCount] = useState(60);
+  const [snowSpeed, setSnowSpeed] = useState(1);
+  const [starryStarCount, setStarryStarCount] = useState(90);
+  const [starrySpeed, setStarrySpeed] = useState(1);
+  const menuOverlayBg = `linear-gradient(${menuGradientAngle}deg, ${menuGradientStart} 0%, ${menuGradientEnd} 100%)`;
 
   // Skills Graph state
   const [skillsShowToggle, setSkillsShowToggle] = useState(true);
@@ -193,7 +228,7 @@ export default function App() {
   const [rotatingStaggerFrom, setRotatingStaggerFrom] = useState<'first' | 'last' | 'center' | 'random'>('first');
   const [rotatingStaticText, setRotatingStaticText] = useState('I build');
   const [rotatingTexts, setRotatingTexts] = useState(['apps', 'websites', 'experiences', 'components']);
-  const [rotatingBackground, setRotatingBackground] = useState(false);
+  const [rotatingBackground, setRotatingBackground] = useState(true);
   const [rotatingBgColor, setRotatingBgColor] = useState('#1e3a5f');
   const [rotatingTextColor, setRotatingTextColor] = useState('#36c2d9');
 
@@ -490,7 +525,7 @@ ${docs.manual.css || '/* No additional CSS required */'}
     if (activeComponent === 'character') {
       return (
         <AboutCharacterCard
-          key={rerenderKey}
+          key={`${rerenderKey}-${theme}`}
           enableMouseFollow={charMouseFollow}
           enableFaceReaction={charFaceReaction}
           showWaves={charWaves}
@@ -557,15 +592,79 @@ ${docs.manual.css || '/* No additional CSS required */'}
     if (activeComponent === 'language') {
       return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px' }}>
-          <LanguageSwitcher
+          <HoverPreviewSwitch
             key={rerenderKey}
-            option1={toggleOption1}
-            option2={toggleOption2}
+            option1={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Globe size={14} /> English</span>}
+            option2={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Terminal size={14} /> Portugues</span>}
             currentSide={toggleCurrentSide}
             onSideChange={setToggleCurrentSide}
             styleVariant={toggleStyleVariant}
           />
         </div>
+      );
+    }
+
+    if (activeComponent === 'threedbutton') {
+      return (
+        <div style={{ minHeight: '300px', width: '100%', display: 'grid', placeItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+            <ThreeDButton
+              key={`${rerenderKey}-play-${theme}`}
+              label={threeDButtonPlaying ? <Pause size={18} /> : <Play size={18} />}
+              styleVariant={threeDButtonStyle}
+              variant={threeDButtonPlaying ? 'danger' : 'primary'}
+              onClick={() => setThreeDButtonPlaying(v => !v)}
+              faceColor={threeDButtonFaceColor}
+              depthColor={threeDButtonDepthColor}
+              textColor={threeDButtonTextColor}
+            />
+            <ThreeDButton
+              key={`${rerenderKey}-stop-${theme}`}
+              label={<Square size={14} />}
+              styleVariant={threeDButtonStyle}
+              variant={'danger'}
+              onClick={() => setThreeDButtonPlaying(false)}
+              faceColor={threeDButtonFaceColor}
+              depthColor={threeDButtonDepthColor}
+              textColor={threeDButtonTextColor}
+            />
+            <ThreeDButton
+              key={`${rerenderKey}-prev-${theme}`}
+              label={<SkipBack size={16} />}
+              styleVariant={threeDButtonStyle}
+              variant={threeDButtonVariant}
+              faceColor={threeDButtonFaceColor}
+              depthColor={threeDButtonDepthColor}
+              textColor={threeDButtonTextColor}
+            />
+            <ThreeDButton
+              key={`${rerenderKey}-next-${theme}`}
+              label={<SkipForward size={16} />}
+              styleVariant={threeDButtonStyle}
+              variant={threeDButtonVariant}
+              faceColor={threeDButtonFaceColor}
+              depthColor={threeDButtonDepthColor}
+              textColor={threeDButtonTextColor}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    if (activeComponent === 'hamburger') {
+      return (
+        <HamburgerMenuOverlay
+          key={rerenderKey}
+          items={[
+            { label: 'Home' },
+            { label: 'Components' },
+            { label: 'Pricing' },
+            { label: 'Contact' },
+          ]}
+          buttonColor={menuButtonColor}
+          overlayBackground={menuOverlayBg}
+          textColor={menuTextColor}
+        />
       );
     }
 
@@ -656,6 +755,46 @@ ${docs.manual.css || '/* No additional CSS required */'}
           showDots={carouselShowDots}
           showHint={carouselShowHint}
         />
+      );
+    }
+
+    if (activeComponent === 'meteorbg') {
+      return (
+        <div style={{ width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+          <MeteorShowerBackground key={`${rerenderKey}-${meteorStarCount}-${meteorCount}-${meteorSpeed}`} starCount={meteorStarCount} meteorCount={meteorCount} speed={meteorSpeed} />
+        </div>
+      );
+    }
+
+    if (activeComponent === 'rainbg') {
+      return (
+        <div style={{ width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+          <RainBackground key={`${rerenderKey}-${rainDropCount}-${rainSpeed}`} dropCount={rainDropCount} speed={rainSpeed} />
+        </div>
+      );
+    }
+
+    if (activeComponent === 'rainbowbg') {
+      return (
+        <div style={{ width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+          <RainbowBackground key={`${rerenderKey}-${rainbowSparkleCount}-${rainbowCloudCount}-${rainbowSpeed}`} sparkleCount={rainbowSparkleCount} cloudCount={rainbowCloudCount} speed={rainbowSpeed} />
+        </div>
+      );
+    }
+
+    if (activeComponent === 'snowbg') {
+      return (
+        <div style={{ width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+          <SnowBackground key={`${rerenderKey}-${snowFlakeCount}-${snowSpeed}`} flakeCount={snowFlakeCount} speed={snowSpeed} />
+        </div>
+      );
+    }
+
+    if (activeComponent === 'starrybg') {
+      return (
+        <div style={{ width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+          <StarrySkyBackground key={`${rerenderKey}-${starryStarCount}-${starrySpeed}`} starCount={starryStarCount} speed={starrySpeed} />
+        </div>
       );
     }
 
@@ -765,9 +904,28 @@ ${docs.manual.css || '/* No additional CSS required */'}
     journeyOrbitAuto,
     journeyOrbitCount,
     toggleCurrentSide,
-    toggleOption1,
-    toggleOption2,
     toggleStyleVariant,
+    threeDButtonStyle,
+    threeDButtonVariant,
+    threeDButtonFaceColor,
+    threeDButtonDepthColor,
+    threeDButtonTextColor,
+    threeDButtonPlaying,
+    menuOverlayBg,
+    menuTextColor,
+    menuButtonColor,
+    meteorStarCount,
+    meteorCount,
+    meteorSpeed,
+    rainDropCount,
+    rainSpeed,
+    rainbowSparkleCount,
+    rainbowCloudCount,
+    rainbowSpeed,
+    snowFlakeCount,
+    snowSpeed,
+    starryStarCount,
+    starrySpeed,
     skillsShowToggle,
     skillsMaxYears,
     skillsVisibleCount,
@@ -832,7 +990,6 @@ ${docs.manual.css || '/* No additional CSS required */'}
                 title={meta.title}
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
-                onFavorite={() => setToast('Added to favorites')}
                 onCopyPrompt={async () => {
                   const prompt = buildLLMPrompt();
                   if (!prompt) {
@@ -903,7 +1060,7 @@ ${docs.manual.css || '/* No additional CSS required */'}
           {activeTab === 'preview' && (
             <>
               <h3 className="section-title">Customize</h3>
-              <section className="panel">
+              <section className="panel customize-panel">
                 <div className="controls-grid">
                   {activeComponent === 'character' && (
                     <>
@@ -993,8 +1150,6 @@ ${docs.manual.css || '/* No additional CSS required */'}
 
                   {activeComponent === 'language' && (
                     <>
-                      <TextField label="Option 1" value={toggleOption1} onChange={setToggleOption1} />
-                      <TextField label="Option 2" value={toggleOption2} onChange={setToggleOption2} />
                       <SelectField
                         label="Style Variant"
                         value={toggleStyleVariant}
@@ -1006,6 +1161,37 @@ ${docs.manual.css || '/* No additional CSS required */'}
                           { value: 'minimal', label: 'Minimal' },
                         ]}
                         onChange={v => setToggleStyleVariant(v as 'pill' | 'button' | 'minimal' | 'primary' | 'ghost')}
+                      />
+                    </>
+                  )}
+
+                  {activeComponent === 'hamburger' && (
+                    <>
+                      <ColorPicker label="Button Color" value={menuButtonColor} onChange={setMenuButtonColor} />
+                      <ColorPicker label="Text Color" value={menuTextColor} onChange={setMenuTextColor} />
+                      <GradientPicker
+                        label="Overlay Gradient"
+                        angle={menuGradientAngle}
+                        startColor={menuGradientStart}
+                        endColor={menuGradientEnd}
+                        onAngleChange={setMenuGradientAngle}
+                        onStartColorChange={setMenuGradientStart}
+                        onEndColorChange={setMenuGradientEnd}
+                      />
+                    </>
+                  )}
+
+                  {activeComponent === 'threedbutton' && (
+                    <>
+                      <SelectField
+                        label="Style"
+                        value={threeDButtonStyle}
+                        options={[
+                          { value: 'solid2', label: 'Solid (2-color)' },
+                          { value: 'neon', label: 'Neon' },
+                          { value: 'glass', label: 'Glass' },
+                        ]}
+                        onChange={v => setThreeDButtonStyle(v as 'solid2' | 'neon' | 'glass')}
                       />
                     </>
                   )}
@@ -1143,6 +1329,65 @@ ${docs.manual.css || '/* No additional CSS required */'}
                     <>
                       <ToggleField label="Show Dots" checked={carouselShowDots} onChange={setCarouselShowDots} />
                       <ToggleField label="Show Hint" checked={carouselShowHint} onChange={setCarouselShowHint} />
+                    </>
+                  )}
+
+                  {activeComponent === 'meteorbg' && (
+                    <>
+                      <SliderField
+                        label="Stars"
+                        value={meteorStarCount}
+                        min={20}
+                        max={180}
+                        step={2}
+                        onChange={setMeteorStarCount}
+                      />
+                      <SliderField
+                        label="Meteors"
+                        value={meteorCount}
+                        min={4}
+                        max={30}
+                        step={1}
+                        onChange={setMeteorCount}
+                      />
+                      <SliderField
+                        label="Speed"
+                        value={meteorSpeed}
+                        min={0.4}
+                        max={2.4}
+                        step={0.1}
+                        format={v => `${v.toFixed(1)}x`}
+                        onChange={setMeteorSpeed}
+                      />
+                    </>
+                  )}
+
+                  {activeComponent === 'rainbg' && (
+                    <>
+                      <SliderField label="Drops" value={rainDropCount} min={20} max={180} step={2} onChange={setRainDropCount} />
+                      <SliderField label="Speed" value={rainSpeed} min={0.4} max={2.4} step={0.1} format={v => `${v.toFixed(1)}x`} onChange={setRainSpeed} />
+                    </>
+                  )}
+
+                  {activeComponent === 'rainbowbg' && (
+                    <>
+                      <SliderField label="Sparkles" value={rainbowSparkleCount} min={8} max={80} step={1} onChange={setRainbowSparkleCount} />
+                      <SliderField label="Clouds" value={rainbowCloudCount} min={4} max={24} step={1} onChange={setRainbowCloudCount} />
+                      <SliderField label="Speed" value={rainbowSpeed} min={0.4} max={2.4} step={0.1} format={v => `${v.toFixed(1)}x`} onChange={setRainbowSpeed} />
+                    </>
+                  )}
+
+                  {activeComponent === 'snowbg' && (
+                    <>
+                      <SliderField label="Flakes" value={snowFlakeCount} min={16} max={220} step={2} onChange={setSnowFlakeCount} />
+                      <SliderField label="Speed" value={snowSpeed} min={0.4} max={2.4} step={0.1} format={v => `${v.toFixed(1)}x`} onChange={setSnowSpeed} />
+                    </>
+                  )}
+
+                  {activeComponent === 'starrybg' && (
+                    <>
+                      <SliderField label="Stars" value={starryStarCount} min={24} max={260} step={2} onChange={setStarryStarCount} />
+                      <SliderField label="Speed" value={starrySpeed} min={0.4} max={2.4} step={0.1} format={v => `${v.toFixed(1)}x`} onChange={setStarrySpeed} />
                     </>
                   )}
 

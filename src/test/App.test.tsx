@@ -13,17 +13,17 @@ vi.mock('jszip', () => ({
 describe('App smoke test', () => {
   it('renders the top navigation brand', () => {
     render(<App />);
-    expect(screen.getByText('Lucas UI Vault')).toBeInTheDocument();
+    expect(screen.getByText('Lucas UI Database')).toBeInTheDocument();
   });
 
-  it('shows the introduction heading on home', () => {
+  it('shows the homepage heading', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Introduction' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Beautiful Component Collection' })).toBeInTheDocument();
   });
 
-  it('renders component index cards', () => {
+  it('shows entry points in sidebar', () => {
     render(<App />);
-    expect(screen.getByText('Character Hero')).toBeInTheDocument();
-    expect(screen.getByText('Browser Mock')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Home' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Component Index' })).toBeInTheDocument();
   });
 });

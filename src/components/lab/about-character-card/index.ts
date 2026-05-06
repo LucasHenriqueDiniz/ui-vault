@@ -1,0 +1,1 @@
+export { AboutCharacterCard } from '../AboutCharacterCard';

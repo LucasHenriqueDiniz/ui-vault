@@ -7,9 +7,10 @@ const categoryLabels: Record<ComponentCategory, string> = {
   'data-display': 'Data Display',
   buttons: 'Buttons',
   visual: 'Visual',
+  backgrounds: 'Backgrounds',
 };
 
-const categoryOrder: ComponentCategory[] = ['layout', 'text', 'data-display', 'buttons', 'visual'];
+const categoryOrder: ComponentCategory[] = ['layout', 'text', 'data-display', 'buttons', 'visual', 'backgrounds'];
 
 type SidebarProps = {
   isHome: boolean;

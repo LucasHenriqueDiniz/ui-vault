@@ -46,32 +46,54 @@ type ColorPickerProps = {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  debounceMs?: number;
 };
 
-export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
+export function ColorPicker({ label, value, onChange, debounceMs = 150 }: ColorPickerProps) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const svRef = useRef<HTMLDivElement>(null);
+  const hueRef = useRef<HTMLDivElement>(null);
 
   const hsv = hexToHsv(value);
   const [hue, setHue] = useState(hsv.h);
   const [sat, setSat] = useState(hsv.s);
   const [val, setVal] = useState(hsv.v);
   const [draggingSV, setDraggingSV] = useState(false);
+  const [draggingHue, setDraggingHue] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const internalHexRef = useRef<string | null>(null);
 
   const currentHex = hsvToHex(hue, sat, val);
 
   useEffect(() => {
+    if (debounceMs <= 0) {
+      internalHexRef.current = currentHex.toLowerCase();
+      onChange(currentHex);
+      return;
+    }
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => onChange(currentHex), 150);
+    debounceRef.current = setTimeout(() => {
+      internalHexRef.current = currentHex.toLowerCase();
+      onChange(currentHex);
+    }, debounceMs);
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
-  }, [currentHex, onChange]);
+  }, [currentHex, onChange, debounceMs]);
 
   useEffect(() => {
+    if (draggingSV || draggingHue) return;
+    const incoming = value.toLowerCase();
+    if (internalHexRef.current && incoming === internalHexRef.current) {
+      internalHexRef.current = null;
+      return;
+    }
     const h = hexToHsv(value);
-    setHue(h.h); setSat(h.s); setVal(h.v);
-  }, [value]);
+    const current = hsvToHex(hue, sat, val).toLowerCase();
+    if (current === incoming) return;
+    setHue(h.h);
+    setSat(h.s);
+    setVal(h.v);
+  }, [value, draggingSV, draggingHue, hue, sat, val]);
 
   useEffect(() => {
     const click = (e: MouseEvent) => {
@@ -90,6 +112,12 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
     const v = 1 - Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
     setSat(s);
     setVal(v);
+  }, []);
+
+  const setHueFromPointer = useCallback((clientX: number, track: HTMLElement) => {
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    setHue(Math.round(ratio * 360));
   }, []);
 
   useEffect(() => {
@@ -112,6 +140,33 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
       document.removeEventListener('touchend', touchEnd);
     };
   }, [draggingSV, updateSV]);
+
+  useEffect(() => {
+    if (!draggingHue) return;
+    const move = (e: MouseEvent) => {
+      const el = hueRef.current;
+      if (!el) return;
+      setHueFromPointer(e.clientX, el);
+    };
+    const up = () => setDraggingHue(false);
+    const touchMove = (e: TouchEvent) => {
+      e.preventDefault();
+      const el = hueRef.current;
+      if (!el) return;
+      setHueFromPointer(e.touches[0].clientX, el);
+    };
+    const touchEnd = () => setDraggingHue(false);
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', up);
+    document.addEventListener('touchmove', touchMove, { passive: false });
+    document.addEventListener('touchend', touchEnd);
+    return () => {
+      document.removeEventListener('mousemove', move);
+      document.removeEventListener('mouseup', up);
+      document.removeEventListener('touchmove', touchMove);
+      document.removeEventListener('touchend', touchEnd);
+    };
+  }, [draggingHue, setHueFromPointer]);
 
   const applyPreset = useCallback((hex: string) => {
     const h = hexToHsv(hex);
@@ -160,7 +215,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
             </div>
 
             {/* Hue slider */}
-            <div className="color-picker-hue-wrap">
+            <div className="color-picker-hue-wrap" ref={hueRef}>
               <div className="color-picker-hue-track" />
               <div className="color-picker-hue-thumb" style={{ left: `${(hue / 360) * 100}%`, background: hsvToHex(hue, 1, 1) }} />
               <input
@@ -168,6 +223,10 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
                 min={0} max={360} step={1}
                 value={hue}
                 onChange={e => setHue(Number(e.target.value))}
+                onMouseDown={() => setDraggingHue(true)}
+                onMouseUp={() => setDraggingHue(false)}
+                onTouchStart={() => setDraggingHue(true)}
+                onTouchEnd={() => setDraggingHue(false)}
                 className="color-picker-hue-input"
               />
             </div>

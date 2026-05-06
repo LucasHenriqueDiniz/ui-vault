@@ -5,9 +5,11 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background-color 0.18s ease;
   user-select: none;
   font: inherit;
+  position: relative;
+  overflow: hidden;
 }
 
 .lang-switcher-pill {
@@ -36,8 +38,8 @@
 }
 
 .lang-switcher-primary:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
@@ -58,6 +60,21 @@
 
 .lang-switcher:hover {
   border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(54, 194, 217, 0.18);
+}
+
+.lang-switcher::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(54, 194, 217, 0.2), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.lang-switcher-clicked::after {
+  opacity: 1;
 }
 
 .lang-switcher-text {
@@ -84,4 +101,21 @@
   font-size: 1rem;
   font-weight: 600;
   width: 100%;
+}
+
+.lang-switcher-clicked .lang-switcher-line {
+  transform-origin: center;
+  animation: langClickPop 0.22s ease;
+}
+
+@keyframes langClickPop {
+  0% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
 }

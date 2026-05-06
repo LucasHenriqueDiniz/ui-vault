@@ -1,0 +1,1 @@
+export { BrowserCarousel } from '../BrowserCarousel';

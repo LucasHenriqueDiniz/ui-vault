@@ -1,4 +1,4 @@
-export type ComponentId = 'character' | 'browser' | 'timeline' | 'journey' | 'language' | 'skills' | 'testimonial' | 'rotating' | 'browsercarousel' | 'githubstars' | 'sectiontitle';
+export type ComponentId = 'character' | 'browser' | 'timeline' | 'journey' | 'language' | 'threedbutton' | 'hamburger' | 'skills' | 'testimonial' | 'rotating' | 'browsercarousel' | 'meteorbg' | 'rainbg' | 'rainbowbg' | 'snowbg' | 'starrybg' | 'githubstars' | 'sectiontitle';
 export type SidebarItem = { label: string; id?: ComponentId; badge?: string; active?: boolean };
 export type SidebarSection = { title: string; items: SidebarItem[] };
 export type PropRow = { property: string; type: string; default: string; description: string };
@@ -29,10 +29,17 @@ import timelineRaw from '../components/lab/ExperienceTimelineTest.tsx?raw';
 import journeyRaw from '../components/lab/ExperienceSolarJourney.tsx?raw';
 
 import languageRaw from '../components/lab/LanguageSwitcher.tsx?raw';
+import threeDButtonRaw from '../components/lab/ThreeDButton.tsx?raw';
+import hamburgerRaw from '../components/lab/HamburgerMenuOverlay.tsx?raw';
 import skillsRaw from '../components/lab/SkillsGraph.tsx?raw';
 import testimonialRaw from '../components/lab/TestimonialCarousel.tsx?raw';
 import rotatingRaw from '../components/lab/RotatingText.tsx?raw';
 import browserCarouselRaw from '../components/lab/BrowserCarousel.tsx?raw';
+import meteorBgRaw from '../components/lab/MeteorShowerBackground.tsx?raw';
+import rainBgRaw from '../components/lab/RainBackground.tsx?raw';
+import rainbowBgRaw from '../components/lab/RainbowBackground.tsx?raw';
+import snowBgRaw from '../components/lab/SnowBackground.tsx?raw';
+import starryBgRaw from '../components/lab/StarrySkyBackground.tsx?raw';
 import githubStarsRaw from '../components/lab/GitHubStars.tsx?raw';
 import sectionTitleRaw from '../components/lab/AnimatedHeading.tsx?raw';
 
@@ -41,10 +48,13 @@ import browserCss from '../components/lab/browser-styles.css?raw';
 import timelineCss from '../components/lab/timeline-styles.css?raw';
 import journeyCss from '../components/lab/journey-styles.css?raw';
 import languageCss from '../components/lab/language-switcher.css?raw';
+import threeDButtonCss from '../components/lab/three-d-button.css?raw';
+import hamburgerCss from '../components/lab/hamburger-menu-overlay.css?raw';
 import skillsCss from '../components/lab/skills-graph.css?raw';
 import testimonialCss from '../components/lab/testimonial-carousel.css?raw';
 import rotatingCss from '../components/lab/rotating-text.css?raw';
 import browserCarouselCss from '../components/lab/browser-carousel.css?raw';
+import weatherBackgroundsCss from '../components/lab/weather-backgrounds.css?raw';
 import githubStarsCss from '../components/lab/github-stars.css?raw';
 import sectionTitleCss from '../components/lab/animated-heading.css?raw';
 
@@ -237,6 +247,62 @@ export const componentMeta: Record<ComponentId, ComponentDocMeta> = {
       typeExample: "const [side, setSide] = useState<'first' | 'second'>('first');\n<HoverPreviewToggle option1='Preview' option2='Code' currentSide={side} onSideChange={setSide} />",
     },
   },
+  threedbutton: {
+    title: '3D Button',
+    usage: '<ThreeDButton styleVariant="solid2" variant="primary" label={<Play size={16} />} />',
+    mediaThumb: '/components/3d-button/3d-button.png',
+    mediaVideo: '/components/3d-button/3d-button.mp4',
+    props: [
+      { property: 'label', type: 'ReactNode', default: '"3D Action"', description: 'Text or icon rendered inside the button.' },
+      { property: 'onClick', type: '() => void', default: 'undefined', description: 'Click callback for button action.' },
+      { property: 'styleVariant', type: '"solid2" | "neon" | "glass"', default: '"solid2"', description: 'Visual style system for the 3D button surface.' },
+      { property: 'variant', type: '"normal" | "primary" | "danger" | "success"', default: '"normal"', description: 'Semantic color tone layer applied over the style.' },
+      { property: 'faceColor', type: 'string', default: '"#3b82f6"', description: 'Face color used by style variants that support custom colors.' },
+      { property: 'depthColor', type: 'string', default: '"#1d4ed8"', description: 'Depth/shadow layer color used for 3D extrusion.' },
+      { property: 'textColor', type: 'string', default: '"#ffffff"', description: 'Text or icon color inside the button.' },
+    ],
+    install: {
+      pnpm: 'pnpm add framer-motion',
+      npm: 'npm i framer-motion',
+      yarn: 'yarn add framer-motion',
+      bun: 'bun add framer-motion',
+    },
+    manual: {
+      dependencies: ['framer-motion'],
+      usage: '<ThreeDButton styleVariant="solid2" variant="primary" label={<Play size={16} />} />',
+      code: threeDButtonRaw,
+      css: threeDButtonCss,
+      types: 'type ThreeDButtonProps = {\n  label?: ReactNode\n  onClick?: () => void\n  styleVariant?: "solid2" | "neon" | "glass"\n  variant?: "normal" | "primary" | "danger" | "success"\n  faceColor?: string\n  depthColor?: string\n  textColor?: string\n}',
+      typeExample: '<ThreeDButton styleVariant="solid2" variant="danger" label={<Pause size={16} />} />',
+    },
+  },
+  hamburger: {
+    title: 'Hamburger Menu Overlay',
+    usage: '<HamburgerMenuOverlay items={menuItems} buttonTop="42px" buttonLeft="42px" />',
+    mediaThumb: '/components/hamburguer-menu/hamburguer-menu.png',
+    mediaVideo: '/components/hamburguer-menu/hamburguer-menu.mp4',
+    props: [
+      { property: 'items', type: 'HamburgerMenuItem[]', default: '[]', description: 'Menu items rendered in the overlay.' },
+      { property: 'buttonTop', type: 'string', default: '"42px"', description: 'Button top position.' },
+      { property: 'buttonLeft', type: 'string', default: '"42px"', description: 'Button left position.' },
+      { property: 'overlayBackground', type: 'string', default: 'gradient', description: 'Overlay background color or gradient.' },
+      { property: 'textColor', type: 'string', default: '"#ffffff"', description: 'Menu text and icon color.' },
+    ],
+    install: {
+      pnpm: 'pnpm add lucide-react',
+      npm: 'npm i lucide-react',
+      yarn: 'yarn add lucide-react',
+      bun: 'bun add lucide-react',
+    },
+    manual: {
+      dependencies: ['lucide-react'],
+      usage: '<HamburgerMenuOverlay items={[{ label: "Home" }, { label: "Docs" }]} />',
+      code: hamburgerRaw,
+      css: hamburgerCss,
+      types: 'type HamburgerMenuItem = {\n  label: string\n  href?: string\n  onClick?: () => void\n}',
+      typeExample: 'const menuItems = [{ label: "Home" }, { label: "Pricing" }];',
+    },
+  },
   skills: {
     title: 'Skills Graph',
     usage: '<SkillsGraph items={items} maxValue={6} primaryLabel="Hands-on" secondaryLabel="Overall" />',
@@ -348,6 +414,123 @@ export const componentMeta: Record<ComponentId, ComponentDocMeta> = {
       css: browserCarouselCss,
       types: 'type BrowserCarouselItem = {\n  id: string\n  title: string\n  description?: string\n  browserContent: ReactNode\n  panelContent?: ReactNode\n}',
       typeExample: "const items = [{ id: 'proj', title: 'My App', description: '...', browserContent: <img src='...' /> }];",
+    },
+  },
+  meteorbg: {
+    title: 'Meteor Shower Background',
+    usage: '<MeteorShowerBackground starCount={56} meteorCount={12} speed={1} />',
+    mediaThumb: '/components/meteor-shower/meteor-shower.png',
+    mediaVideo: '/components/meteor-shower/meteor-shower.mp4',
+    props: [
+      { property: 'starCount', type: 'number', default: '56', description: 'Number of twinkling background stars.' },
+      { property: 'meteorCount', type: 'number', default: '12', description: 'Number of falling meteors.' },
+      { property: 'speed', type: 'number', default: '1', description: 'Animation speed multiplier.' },
+    ],
+    install: {
+      pnpm: 'pnpm add framer-motion',
+      npm: 'npm i framer-motion',
+      yarn: 'yarn add framer-motion',
+      bun: 'bun add framer-motion',
+    },
+    manual: {
+      dependencies: ['framer-motion'],
+      usage: '<MeteorShowerBackground starCount={56} meteorCount={12} speed={1} />',
+      code: meteorBgRaw,
+      css: weatherBackgroundsCss,
+      types: 'type MeteorShowerBackgroundProps = { starCount?: number; meteorCount?: number; speed?: number }',
+    },
+  },
+  rainbg: {
+    title: 'Rain Background',
+    usage: '<RainBackground dropCount={48} speed={1} />',
+    mediaThumb: '/components/rain/rain.png',
+    mediaVideo: '/components/rain/rain.mp4',
+    props: [
+      { property: 'dropCount', type: 'number', default: '48', description: 'Number of rain drops in main layer.' },
+      { property: 'speed', type: 'number', default: '1', description: 'Animation speed multiplier.' },
+    ],
+    install: {
+      pnpm: 'pnpm add framer-motion',
+      npm: 'npm i framer-motion',
+      yarn: 'yarn add framer-motion',
+      bun: 'bun add framer-motion',
+    },
+    manual: {
+      dependencies: ['framer-motion'],
+      usage: '<RainBackground dropCount={48} speed={1} />',
+      code: rainBgRaw,
+      css: weatherBackgroundsCss,
+      types: 'type RainBackgroundProps = { dropCount?: number; speed?: number }',
+    },
+  },
+  rainbowbg: {
+    title: 'Rainbow Background',
+    usage: '<RainbowBackground />',
+    mediaThumb: '/components/rainbow/rainbow.png',
+    mediaVideo: '/components/rainbow/rainbow.mp4',
+    props: [
+      { property: 'sparkleCount', type: 'number', default: '24', description: 'Number of sparkle particles.' },
+      { property: 'cloudCount', type: 'number', default: '10', description: 'Number of floating cloud blobs.' },
+      { property: 'speed', type: 'number', default: '1', description: 'Animation speed multiplier.' },
+    ],
+    install: {
+      pnpm: 'pnpm add framer-motion',
+      npm: 'npm i framer-motion',
+      yarn: 'yarn add framer-motion',
+      bun: 'bun add framer-motion',
+    },
+    manual: {
+      dependencies: ['framer-motion'],
+      usage: '<RainbowBackground />',
+      code: rainbowBgRaw,
+      css: weatherBackgroundsCss,
+      types: 'type RainbowBackgroundProps = { sparkleCount?: number; cloudCount?: number; speed?: number }',
+    },
+  },
+  snowbg: {
+    title: 'Snow Background',
+    usage: '<SnowBackground flakeCount={60} speed={1} />',
+    mediaThumb: '/components/snow/snow.png',
+    mediaVideo: '/components/snow/snow.mp4',
+    props: [
+      { property: 'flakeCount', type: 'number', default: '60', description: 'Number of snow flakes.' },
+      { property: 'speed', type: 'number', default: '1', description: 'Animation speed multiplier.' },
+    ],
+    install: {
+      pnpm: 'pnpm add framer-motion',
+      npm: 'npm i framer-motion',
+      yarn: 'yarn add framer-motion',
+      bun: 'bun add framer-motion',
+    },
+    manual: {
+      dependencies: ['framer-motion'],
+      usage: '<SnowBackground flakeCount={60} speed={1} />',
+      code: snowBgRaw,
+      css: weatherBackgroundsCss,
+      types: 'type SnowBackgroundProps = { flakeCount?: number; speed?: number }',
+    },
+  },
+  starrybg: {
+    title: 'Starry Sky Background',
+    usage: '<StarrySkyBackground starCount={90} speed={1} />',
+    mediaThumb: '/components/starry-sky/starry-sky.png',
+    mediaVideo: '/components/starry-sky/starry-sky.mp4',
+    props: [
+      { property: 'starCount', type: 'number', default: '90', description: 'Number of twinkling stars.' },
+      { property: 'speed', type: 'number', default: '1', description: 'Animation speed multiplier.' },
+    ],
+    install: {
+      pnpm: 'pnpm add framer-motion',
+      npm: 'npm i framer-motion',
+      yarn: 'yarn add framer-motion',
+      bun: 'bun add framer-motion',
+    },
+    manual: {
+      dependencies: ['framer-motion'],
+      usage: '<StarrySkyBackground starCount={90} speed={1} />',
+      code: starryBgRaw,
+      css: weatherBackgroundsCss,
+      types: 'type StarrySkyBackgroundProps = { starCount?: number; speed?: number }',
     },
   },
   githubstars: {

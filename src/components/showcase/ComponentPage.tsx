@@ -27,7 +27,7 @@ export function ComponentPage({ item, onBack }: ComponentPageProps) {
       </div>
 
       <header className="component-page-header">
-        <p className="eyebrow">Lucas UI Vault</p>
+        <p className="eyebrow">Lucas UI Database</p>
         <h1>{item.name}</h1>
         <p>{item.description}</p>
       </header>

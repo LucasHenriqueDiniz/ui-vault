@@ -1,0 +1,192 @@
+.bcar-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   BROWSER WRAP — anchor for floating hint
+   ======================================== */
+.bcar-browser-wrap {
+  position: relative;
+}
+
+/* ========================================
+   HINT TOOLTIP — floating below tab bar
+   ======================================== */
+.bcar-hint {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--ui-surface-2);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.bcar-hint-arrow-up {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid var(--accent, #36c2d9);
+}
+
+/* ========================================
+   SIDE PANEL — polished card design
+   ======================================== */
+.bcar-panel {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Progress dots */
+.bcar-progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bcar-progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ui-border);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.bcar-progress-dot:hover {
+  background: var(--ui-border-strong);
+  transform: scale(1.2);
+}
+
+.bcar-progress-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(54, 194, 217, 0.4);
+  transform: scale(1.3);
+}
+
+/* External nav */
+.bcar-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bcar-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.bcar-nav-btn:hover {
+  background: rgba(54, 194, 217, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.bcar-nav-btn:active {
+  transform: translateY(0);
+}
+
+.bcar-nav-label {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+}
+
+/* Details */
+.bcar-details {
+  width: 100%;
+}
+
+.bcar-details h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bcar-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .bcar-panel {
+  background: #e3ecf8;
+  border-color: var(--ui-border);
+  box-shadow: 0 10px 22px rgba(22, 34, 53, 0.11);
+}
+
+[data-theme="light"] .bcar-details h3 {
+  color: #1f3b59;
+}
+
+[data-theme="light"] .bcar-details p,
+[data-theme="light"] .bcar-nav-label {
+  color: #47627f;
+}
+
+@media (max-width: 860px) {
+  .bcar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bcar-panel {
+    min-height: auto;
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,132 @@
+.github-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.github-stars:hover {
+  border-color: var(--accent, #36c2d9);
+  box-shadow: 0 4px 14px rgba(54, 194, 217, 0.15);
+}
+
+.github-stars-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.github-stars-star-wrap {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.github-stars-star-bg {
+  position: absolute;
+  inset: 0;
+  color: var(--text-muted);
+  fill: var(--text-muted);
+}
+
+.github-stars-star-fill {
+  position: absolute;
+  inset: 0;
+  color: #fbbf24;
+  fill: #fbbf24;
+}
+
+.github-stars-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.4), transparent 70%);
+  pointer-events: none;
+}
+
+.github-stars-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fbbf24;
+  margin-top: -1.5px;
+  margin-left: -1.5px;
+  pointer-events: none;
+}
+
+.github-stars-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-family: 'SF Mono', Consolas, 'Roboto Mono', monospace;
+  min-width: 2rem;
+  justify-content: flex-end;
+}
+
+.github-stars-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.github-stars-comma {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.github-stars-unit {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-left: 1px;
+}
+
+.github-stars-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.32em;
+  height: 1.05em;
+  color: var(--text-muted);
+  font-size: 0.88em;
+  line-height: 1;
+}
+
+/* Sliding digit */
+.sliding-digit {
+  position: relative;
+  width: 0.62em;
+  height: 1.05em;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.sliding-digit-inner {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.sliding-digit-item {
+  height: 1.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+}

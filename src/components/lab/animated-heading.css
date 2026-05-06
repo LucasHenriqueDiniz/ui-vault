@@ -1,0 +1,52 @@
+.animated-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.animated-heading-subtitle {
+  font-size: 0.9rem;
+  color: var(--accent, #36c2d9);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.animated-heading-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.animated-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.animated-heading-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.animated-heading-white {
+  color: var(--text-primary, #e8efff);
+}
+
+.animated-heading-blue {
+  color: var(--accent, #36c2d9);
+}
+
+@media (max-width: 768px) {
+  .animated-heading-text {
+    font-size: 1.5rem;
+  }
+}

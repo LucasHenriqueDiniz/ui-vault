@@ -1,0 +1,46 @@
+.home-section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0 0 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.home-section-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted, #96a7c7);
+  font-weight: 500;
+}
+
+.home-section-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.home-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-section-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.home-section-white {
+  color: var(--text-primary, #e8efff);
+}
+
+.home-section-blue {
+  color: var(--accent, #36c2d9);
+}

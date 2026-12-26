@@ -1,7 +1,7 @@
 # AGENTS
 
 ## Project Purpose
-Lucas UI Vault is a component showcase focused on polished, interactive UI blocks.
+UI Vault is a component showcase focused on polished, interactive UI blocks.
 It provides:
 - live preview,
 - prop customization,

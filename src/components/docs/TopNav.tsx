@@ -10,7 +10,7 @@ export function TopNav() {
         <div className="topnav-brand">
           <Boxes size={22} strokeWidth={2.2} />
           <div>
-            <strong>Lucas UI Database</strong>
+            <strong>UI Vault</strong>
             <span>Reusable Components</span>
           </div>
         </div>

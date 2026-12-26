@@ -1,4 +1,4 @@
-# Lucas UI Vault - Cloudflare Pages Deployment
+# UI Vault - Cloudflare Pages Deployment
 
 ## Quick Start
 

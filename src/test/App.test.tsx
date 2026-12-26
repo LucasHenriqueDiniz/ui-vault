@@ -13,12 +13,12 @@ vi.mock('jszip', () => ({
 describe('App smoke test', () => {
   it('renders the top navigation brand', () => {
     render(<App />);
-    expect(screen.getByText('Lucas UI Database')).toBeInTheDocument();
+    expect(screen.getByText('UI Vault')).toBeInTheDocument();
   });
 
   it('shows the homepage heading', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Beautiful Component Collection' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'My Component Archive' })).toBeInTheDocument();
   });
 
   it('shows entry points in sidebar', () => {
